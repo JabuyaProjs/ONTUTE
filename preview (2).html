@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONtute | Learn Together</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --blue:#2563eb;
+    --blue-light:#60a5fa;
+    --gray:#1f2937;
+    --gray-light:#f3f4f6;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--gray-light);
+    color:var(--gray);
+    overflow-x:hidden;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(15px);
+    background:rgba(31,41,55,.85);
+    z-index:999;
+}
+
+.logo{
+    color:white;
+    font-size:2rem;
+    font-weight:800;
+}
+
+.nav-links{
+    display:flex;
+    gap:15px;
+}
+
+.nav-links button{
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.login-btn{
+    background:white;
+    color:var(--blue);
+}
+
+.signup-btn{
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--blue-light)
+    );
+    color:white;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:120px 20px;
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6,
+        #60a5fa
+    );
+}
+
+.hero h1{
+    font-size:5rem;
+    max-width:900px;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:700px;
+    font-size:1.1rem;
+}
+
+.search-box{
+    margin-top:40px;
+    display:flex;
+    gap:10px;
+}
+
+.search-box input{
+    width:450px;
+    max-width:90vw;
+    padding:18px;
+    border:none;
+    border-radius:16px;
+}
+
+.search-box button{
+    padding:18px 30px;
+    border:none;
+    border-radius:16px;
+    cursor:pointer;
+    background:white;
+    color:var(--blue);
+    font-weight:700;
+}
+
+.section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.5rem;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:white;
+    padding:35px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:
+    0 10px 30px rgba(37,99,235,.12);
+}
+
+.stat h2{
+    color:var(--blue);
+    font-size:2rem;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:
+    linear-gradient(
+        145deg,
+        #ffffff,
+        #e5e7eb
+    );
+
+    padding:30px;
+    border-radius:24px;
+
+    box-shadow:
+    0 10px 30px rgba(37,99,235,.15);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card button{
+    margin-top:20px;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--blue-light)
+    );
+
+    color:white;
+}
+
+.subjects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.subject{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    text-align:center;
+    font-weight:600;
+}
+
+.leaderboard{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.tutor{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.footer{
+    background:var(--gray);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.chat{
+    position:fixed;
+    right:30px;
+    bottom:30px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    font-size:2rem;
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--blue-light)
+    );
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    justify-content:center;
+    align-items:center;
+    z-index:5000;
+}
+
+.modal-content{
+    width:400px;
+    max-width:90vw;
+    background:white;
+    padding:30px;
+    border-radius:24px;
+}
+
+.modal-content h2{
+    margin-bottom:15px;
+}
+
+.modal-content input,
+.modal-content select{
+    width:100%;
+    margin-bottom:10px;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+}
+
+.modal-content button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--blue-light)
+    );
+}
+
+.close{
+    float:right;
+    font-size:24px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">ONtute</div>
+
+<div class="nav-links">
+<button class="login-btn" onclick="openLogin()">Login</button>
+<button class="signup-btn" onclick="openSignup()">Sign Up</button>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Connect Students With Tutors</h1>
+
+<p>
+Find tutors, join study groups, improve grades and
+learn together with ONtute.
+</p>
+
+<div class="search-box">
+<input type="text" placeholder="Search Mathematics, Physics...">
+<button onclick="searchSubject()">Search</button>
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Platform Stats</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>25K+</h2>
+<p>Students</p>
+</div>
+
+<div class="stat">
+<h2>2K+</h2>
+<p>Tutors</p>
+</div>
+
+<div class="stat">
+<h2>100K+</h2>
+<p>Sessions</p>
+</div>
+
+<div class="stat">
+<h2>4.9★</h2>
+<p>Rating</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Choose Your Role</h2>
+
+<div class="cards">
+
+<div class="card">
+<h2>🎓 Student</h2>
+<p>Join study groups, ask questions and find tutors.</p>
+<button onclick="openSignup()">Join as Student</button>
+</div>
+
+<div class="card">
+<h2>👨‍🏫 Teacher</h2>
+<p>Teach students and host learning sessions.</p>
+<button onclick="teacherSignup()">Join as Teacher</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Popular Subjects</h2>
+
+<div class="subjects">
+
+<div class="subject">📘 Mathematics</div>
+<div class="subject">⚛ Physics</div>
+<div class="subject">🧪 Chemistry</div>
+<div class="subject">🧬 Biology</div>
+<div class="subject">💻 Computer Studies</div>
+<div class="subject">📖 English</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Top Tutors</h2>
+
+<div class="leaderboard">
+
+<div class="tutor">
+<span>🥇 Brian M.</span>
+<span>⭐ 4.9</span>
+</div>
+
+<div class="tutor">
+<span>🥈 Sarah K.</span>
+<span>⭐ 4.8</span>
+</div>
+
+<div class="tutor">
+<span>🥉 David N.</span>
+<span>⭐ 4.8</span>
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+© 2026 ONtute. Learn Together.
+</div>
+
+<button class="chat" onclick="openChat()">💬</button>
+
+<div class="modal" id="loginModal">
+<div class="modal-content">
+
+<span class="close" onclick="closeLogin()">&times;</span>
+
+<h2>Login</h2>
+
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button onclick="fakeLogin()">Login</button>
+
+</div>
+</div>
+
+<div class="modal" id="signupModal">
+<div class="modal-content">
+
+<span class="close" onclick="closeSignup()">&times;</span>
+
+<h2>Create Account</h2>
+
+<input type="text" placeholder="Full Name">
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<select id="roleSelect">
+<option>Student</option>
+<option>Teacher</option>
+</select>
+
+<button onclick="fakeSignup()">Create Account</button>
+
+</div>
+</div>
+
+<script>
+
+const loginModal =
+document.getElementById("loginModal");
+
+const signupModal =
+document.getElementById("signupModal");
+
+function openLogin(){
+loginModal.style.display="flex";
+}
+
+function closeLogin(){
+loginModal.style.display="none";
+}
+
+function openSignup(){
+signupModal.style.display="flex";
+}
+
+function closeSignup(){
+signupModal.style.display="none";
+}
+
+function teacherSignup(){
+openSignup();
+document.getElementById("roleSelect").value="Teacher";
+}
+
+function fakeLogin(){
+alert("Login functionality coming soon.");
+}
+
+function fakeSignup(){
+alert("Account created successfully!");
+closeSignup();
+}
+
+function searchSubject(){
+alert("Search system coming soon.");
+}
+
+function openChat(){
+alert("ONtute Chat coming soon.");
+}
+
+window.onclick = function(e){
+
+if(e.target === loginModal){
+closeLogin();
+}
+
+if(e.target === signupModal){
+closeSignup();
+}
+
+}
+
+</script>
+
+</body>
+</html>
